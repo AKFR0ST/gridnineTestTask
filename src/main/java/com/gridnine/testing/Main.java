@@ -11,10 +11,11 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
+        
         FlightFilter flightFilter = new FlightFilterImpl();
 
         List<Flight> listOfFlights = FlightBuilder.createFlights();
-        System.out.println("Список всех полетов: " + listOfFlights);
+        System.out.println("Список всех перелетов: " + listOfFlights);
 
         System.out.println("Исключены перелеты, содержащие вылеты до текущего момента времени: " + flightFilter.departureBefore(listOfFlights, LocalDateTime.now()));
         System.out.println("Исключены перелеты, содержащие сегменты с датой прилёта раньше даты вылета: " + flightFilter.flightWithInvalidSegments(listOfFlights));

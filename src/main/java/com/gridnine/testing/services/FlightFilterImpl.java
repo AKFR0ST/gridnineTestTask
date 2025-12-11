@@ -2,6 +2,7 @@ package com.gridnine.testing.services;
 
 import com.gridnine.testing.models.Flight;
 import com.gridnine.testing.models.Segment;
+
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -39,8 +40,7 @@ public class FlightFilterImpl implements FlightFilter {
         }
 
         return IntStream.range(0, segments.size() - 1)
-                .mapToObj(index -> Duration.between(segments.get(index).getDepartureDate(), segments.get(index + 1).getArrivalDate()))
+                .mapToObj(index -> Duration.between(segments.get(index).getArrivalDate(), segments.get(index + 1).getDepartureDate()))
                 .reduce(Duration.ZERO, Duration::plus);
-
     }
 }
